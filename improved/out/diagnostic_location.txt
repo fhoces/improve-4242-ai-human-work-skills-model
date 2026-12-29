@@ -1,0 +1,4 @@
+DIAGNOSTIC, after the miss (does not change the level): main-run instances whose a1 at P = 0.2 lies within 4 percent of the printed 0.492
+  instances: 13 of 200; R median 3.644 (range 3.070 to 4.396); width a1(0.8)-a1(0.2) median 0.0180; mean decision-level difficulty median 0.494
+  all instances: width median 0.0173, max 0.0263; instances with width >= 0.0205: 23
+  correlation of width with mean decision-level difficulty: -0.97

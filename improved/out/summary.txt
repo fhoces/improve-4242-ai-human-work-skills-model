@@ -1,0 +1,24 @@
+[main: scaled noise, balanced job, sigma 0.1, seeds 1-200, N 50000] instances: 200
+  R_pct: median 2.9302; p5 2.0183, p25 2.4476, p75 3.4370, p95 4.6926; medians of the two halves of the seeds 2.9781 and 2.7984
+  a1_P20: median 0.5915; p5 0.4264, p25 0.5327, p75 0.6537, p95 0.7227; medians of the two halves of the seeds 0.5808 and 0.6079
+  a1_P80: median 0.6087; p5 0.4474, p25 0.5512, p75 0.6701, p95 0.7376; medians of the two halves of the seeds 0.5995 and 0.6269
+  diff: median 0.0173; p5 0.0140, p25 0.0157, p75 0.0188, p95 0.0215; medians of the two halves of the seeds 0.0174 and 0.0169
+  Theorem 3.2 band held in 200 of 200 instances
+[V1: {'noise': 'unscaled', 'structure': 'balanced'} (diagnostic), seeds 1-100, N 20000] instances: 100
+  R_pct: median 10.7931; p5 7.2514, p25 9.1203, p75 12.3416, p95 16.8989; medians of the two halves of the seeds 10.5388 and 10.9469
+  a1_P20: median 0.5689; p5 0.4098, p25 0.5197, p75 0.6290, p95 0.7095; medians of the two halves of the seeds 0.5736 and 0.5598
+  a1_P80: median 0.6298; p5 0.4801, p25 0.5827, p75 0.6900, p95 0.7611; medians of the two halves of the seeds 0.6308 and 0.6232
+  diff: median 0.0603; p5 0.0491, p25 0.0549, p75 0.0655, p95 0.0742; medians of the two halves of the seeds 0.0606 and 0.0603
+  Theorem 3.2 band held in 100 of 100 instances
+[V2: {'noise': 'scaled', 'structure': 'random_tasks', 'k': 5} (diagnostic), seeds 1-100, N 20000] instances: 100
+  R_pct: median 3.2365; p5 2.1543, p25 2.6724, p75 3.7445, p95 5.1058; medians of the two halves of the seeds 3.1036 and 3.3290
+  a1_P20: median 0.5775; p5 0.4457, p25 0.5335, p75 0.6496, p95 0.7410; medians of the two halves of the seeds 0.5775 and 0.5770
+  a1_P80: median 0.5952; p5 0.4662, p25 0.5532, p75 0.6658, p95 0.7593; medians of the two halves of the seeds 0.5954 and 0.5952
+  diff: median 0.0184; p5 0.0151, p25 0.0169, p75 0.0208, p95 0.0236; medians of the two halves of the seeds 0.0183 and 0.0184
+  Theorem 3.2 band held in 100 of 100 instances
+[V3: {'noise': 'truncnorm', 'structure': 'balanced'} (diagnostic), seeds 1-100, N 20000] instances: 100
+  R_pct: median 18.8816; p5 13.7731, p25 16.3105, p75 20.6455, p95 26.7955; medians of the two halves of the seeds 18.6650 and 19.0398
+  a1_P20: median 0.6017; p5 0.4588, p25 0.5545, p75 0.6622, p95 0.7390; medians of the two halves of the seeds 0.6019 and 0.5964
+  a1_P80: median 0.7059; p5 0.5860, p25 0.6653, p75 0.7858, p95 0.8599; medians of the two halves of the seeds 0.7116 and 0.7040
+  diff: median 0.1093; p5 0.0917, p25 0.1014, p75 0.1224, p95 0.1422; medians of the two halves of the seeds 0.1093 and 0.1093
+  Theorem 3.2 band held in 0 of 100 instances

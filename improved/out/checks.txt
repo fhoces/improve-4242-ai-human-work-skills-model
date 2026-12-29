@@ -1,0 +1,30 @@
+FAILED  [main, DECIDES, decisive] R_pct: median 2.9302 vs printed 4.3 (band no, rounds no); instances passing on their own: 1.0 percent of 200
+FAILED  [main, DECIDES, side] a1_P20: median 0.5915 vs printed 0.492 (band no, rounds no); instances passing on their own: 0.0 percent of 200
+FAILED  [main, DECIDES, side] a1_P80: median 0.6087 vs printed 0.513 (band no, rounds no); instances passing on their own: 0.0 percent of 200
+FAILED  [V1, diagnostic, decisive] R_pct: median 10.7931 vs printed 4.3 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V1, diagnostic, side] a1_P20: median 0.5689 vs printed 0.492 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V1, diagnostic, side] a1_P80: median 0.6298 vs printed 0.513 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V2, diagnostic, decisive] R_pct: median 3.2365 vs printed 4.3 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V2, diagnostic, side] a1_P20: median 0.5775 vs printed 0.492 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V2, diagnostic, side] a1_P80: median 0.5952 vs printed 0.513 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V3, diagnostic, decisive] R_pct: median 18.8816 vs printed 4.3 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V3, diagnostic, side] a1_P20: median 0.6017 vs printed 0.492 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+FAILED  [V3, diagnostic, side] a1_P80: median 0.7059 vs printed 0.513 (band no, rounds no); instances passing on their own: 0.0 percent of 100
+passed  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma: 0.700000, 0.030000
+passed  T2 every X in [0, 1]: 0 values outside
+passed  T3 mean of Err = analytic Erravg (4 SE): 0.249828 vs 0.249830
+passed  T4 variance of Err = analytic (5 pct): 6.883e-06 vs 6.765e-06
+passed  T5 P by critical a1 = direct count (4 SE): 0.1690/0.1671, 0.5014/0.5048, 0.8364/0.8367
+passed  T6 P in [0, 1] and rising in a1 (direct count too): P(0)=0.000, P(1)=1.000
+passed  T7 Theorem 3.2 band holds (theta 0.2): [0.5405, 0.5579] inside [0.4704, 0.6283]
+planted error caught  P1 wrong sign in the profile: FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T2 every X in [0, 1]; FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+planted error caught  P2 ability scale off (a for 1 - a): FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T5 P by critical a1 = direct count (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+planted error caught  P3 noise not scaled, X not clipped: FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T2 every X in [0, 1]; FAILED  T4 variance of Err = analytic (5 pct)
+planted error caught  P4 success test reversed: FAILED  T5 P by critical a1 = direct count (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+planted error caught  P5 h = max: FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T4 variance of Err = analytic (5 pct); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+planted error caught  P6 no noise at the action level: FAILED  T4 variance of Err = analytic (5 pct)
+planted error clean model passes
+passed  C1 one distinct difficulty draw per instance: 200 distinct of 200
+passed  C2 R recomputed from the a1 columns: largest gap 1.86e-04
+passed  C3 instance draw recomputed from its seed (first 3 seeds): largest gap in mean difficulty 4.39e-07
+passed  C4 a1 at P = 0.2 and 0.8 by direct count on a grid (first 3 seeds, 0.001): largest gap 0.00021

@@ -1,0 +1,94 @@
+FROZEN NOTE, study 4242, "A Mathematical Framework for AI-Human Integration in Work" (Celis, Huang and Vishnoi, ICML 2025)
+Clock (from `date`, before any code that computes a result): Tue Dec 29 14:14:59 PST 2026
+(Public copy, 29 December 2026: references to the census project's internal rules are reworded for outside readers, and one
+sentence of the paper is paraphrased. No choice, number or date is changed.)
+
+1. GATE
+Figure 1 can be made from what is printed. The model (Section 2, equation (1)), the linear ability profile, the uniform noise, the
+aggregation (averages) and the settings of Figure 1 (n = 20 skills, m = 20 tasks, tau = 0.25, a2 = 0.4, sigma = 0.1 for the number in
+the text, subskill difficulties s_jl ~ Unif[0,1]) are printed. Not printed: the realized draw of the 40 subskill difficulties, the number
+of simulation draws, the size k of a task. These are our choices, frozen below. Route: the study's own model run on its own assumptions
+(the census rules: level 7 on a match, 5 on a miss). Figure 3 (runner-up) is not needed for the gate and is not built.
+
+2. DECISIVE NUMBER
+Place: Section 3.2, "Illustrative example: linear ability profiles", the paragraph after Figure 1 (page 9 of arXiv v2; the same
+sentence in the ICML 2025 version). With sigma = 0.1, P goes from 0.2 to 0.8 when a1 rises by 4.3 percent, from 0.492 to 0.513.
+Decisive: R = (a1 at P = 0.8 minus a1 at P = 0.2) / (a1 at P = 0.2), in percent. Printed: 4.3.
+Side numbers (under the census rules a side number that misses does not change the level): a1 at P = 0.2 (printed 0.492), a1 at P = 0.8 (printed 0.513), their
+difference (0.021, our arithmetic on the printed pair).
+
+3. MATCH RULE (the census rule, in full)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. Both conditions hold together. A number that rounds to the printed one but lies
+outside the 4 percent band is a miss.
+Applied: R is printed with two digits (4.3), so R must lie in [4.128, 4.472] AND round to 4.3 at one decimal (4.25 <= R < 4.35).
+Side numbers 0.492 and 0.513: band [0.4723, 0.5117] and [0.4925, 0.5335], and rounding to three decimals (the band of 0.492 nearly
+reaches 0.513, so the band alone would pass a wrong variant). These are printed digits, not read off the figure: no band-alone rule.
+
+4. DRAWS, SEEDS AND HOW THE SPREAD IS REPORTED (our choice; the paper states none)
+- Job instances: seeds 1 to 200. Seed k: numpy.random.default_rng(k) draws 40 values Unif[0,1]; the first 20 are s_j1 (decision
+  level, j = 1..20), the next 20 are s_j2 (action level).
+- Noise draws: N = 50,000 draws of the 40 noise terms for each instance, from numpy.random.default_rng(100000 + k).
+- P(a1) for an instance is the share of the N draws with Err <= tau. Since Err falls with a1 for a fixed draw (the profile rises with a1),
+  each draw has one critical a1* with success iff a1 >= a1*; a1* is found by bisection on [0, 1] to 1e-8 (draws that fail at a1 = 1
+  get a1* = +inf, draws that succeed at a1 = 0 get a1* = 0). a1 at P = q is the q-quantile of a1* over the N draws (numpy quantile,
+  linear). This is exact for the N draws, not a grid.
+- Decides: the MEDIAN of R over the 200 instances. Reported beside it: the 5th, 25th, 75th and 95th percentiles over instances; the
+  share of instances whose own R passes the rule; the medians of seeds 1-100 and 101-200 apart (stability). Same for the side numbers.
+  The paper's figure may rest on one draw; the median is our frozen summary and the share that passes is reported, it does not decide.
+
+5. MAIN CHOICES (each with its place in the paper)
+- Ability: alpha_l(s) = E_l(s) + eps, E_l(s) = 1 - (1 - a_l) s (Section 2 "Linear ability profile" with c = 1; Section 3.2 example).
+- Noise: eps = min{E_l(s), 1 - E_l(s)} * Unif[-sigma, sigma] (Section 2 "Uniform noise", which says the scaling keeps the value in
+  [0,1] and is often used in the analysis; the same scaled form is written for the linear example in Section 3.1, "Notation on
+  sensitivity"). The Section 3.2 example writes eps ~ Unif[-sigma, sigma] without the scale: that reading is variant V1.
+- sigma1 = sigma2 = sigma = 0.1 (the text names one sigma; Figure 1(b) plots P against one sigma).
+- Error: zeta_jl = 1 - X; h, g, f averages; in the balanced case written in the example, Err = (1/2n) sum over j and l of zeta_jl.
+  Main: this balanced form (it does not need k, which is not printed).
+- Success: Err <= tau, tau = 0.25 (equation (1)). a2 = 0.4, n = 20.
+
+6. VARIANTS NAMED IN ADVANCE (diagnostics only; they do not change the level)
+V1: unscaled noise eps ~ Unif[-sigma, sigma] (Section 3.2 text), X clipped to [0, 1] (the clipping is not printed).
+V2: random job structure: m = 20 tasks, each with k = 5 distinct skills drawn at random (k is not printed; 5 is the largest task size in
+    the paper's Figure 12 graph), task error = average of h over its skills, job error = average over tasks; draw of tasks from the
+    instance seed's generator after the s draw. Scaled noise as in the main run.
+V3: truncated normal noise, X ~ TrunN(E(s), sigma^2; 0, 1) (Section 2, second noise model), sigma = 0.1.
+For V1 to V3: seeds 1 to 100, N = 20,000 (to save time), same summaries.
+
+7. THEOREM 3.2 CODED FROM THE PAPER (a check, not the decisive number)
+a1c solves Erravg = tau: Erravg = (1/2n) sum_j [(1 - a1) s_j1 + (1 - a2) s_j2] (noise has mean zero in the main form).
+gamma1 = L sqrt(n (sigma1^2 + sigma2^2) ln(1/theta)) / MinDer, L = 1/(2n), MinDer = (1/2n) sum_j s_j1, theta = 0.2.
+Check for every instance: simulated a1 at P = 0.2 >= a1c - gamma1 and a1 at P = 0.8 <= a1c + gamma1.
+
+8. TESTS (on a test instance with a fixed seed; no printed target in code/ or in the tests of the code; printed targets only in test/compare.py)
+T1 hand values: E(0.5; a = 0.4) = 0.7; noise half-width there = 0.3 sigma.
+T2 range: every X in [0, 1] for a in {0, 0.5, 1}, sigma in {0.1, 1}, s on a grid including 0 and 1.
+T3 Monte Carlo mean of Err equals the analytic Erravg within 4 standard errors.
+T4 Monte Carlo variance of Err equals the analytic variance (1/2n)^2 sum (min{E, 1-E})^2 sigma^2 / 3 within 5 percent.
+T5 P from the a1* quantile method equals a direct count of Err <= tau at three values of a1 (independent draws) within 4 standard errors.
+T6 P lies in [0, 1] and does not fall as a1 rises.
+T7 Theorem 3.2 band holds (section 7) on the test instance.
+Planted errors that must make at least one test fail, checked before the main run:
+P1 wrong sign in the profile: E = 1 + (1 - a) s.
+P2 ability scale off: E = 1 - a s (a in place of 1 - a).
+P3 probability not clipped and noise not scaled: eps ~ Unif[-sigma, sigma], no clip.
+P4 success test reversed: Err >= tau.
+P5 h = max in place of the average.
+P6 noise left out of the action level (sigma2 = 0).
+
+9. WHAT I HAD SEEN BEFORE THIS NOTE
+The printed numbers (4.3 percent, 0.492, 0.513, P from 0.2 to 0.8), from the census record of the study and the paper. While reading I made a
+rough mental estimate, no code: with the mean subskill difficulty near 0.5 the analytic center of the transition is a1 near 0.6, so
+the printed center near 0.5 points to a single draw with a lower mean difficulty; and the width of the transition is near the printed
+0.021 under the scaled noise and about three times wider under the unscaled noise. The main noise choice rests on the text reasons in
+section 5; this estimate is disclosed because it agrees with that choice. V1 is run and reported either way.
+Nothing was run before this note.
+
+10. LEVEL
+Match of the decisive median: 7 (a model that needs no data, run on the study's own assumptions; the draw of the difficulties is ours,
+named). Miss: 5. A form found after a miss is a diagnostic, marked "form chosen after the miss", and changes the level only if it gives
+every printed main number (a census rule).
+
+ADDED AFTER THE RUN (Tue Dec 29 14:22:31 PST 2026), nothing above changed:
+- The self-tests, run before the main run, print the transition of their own test instance (seed 987654, not one of the run's seeds): a1 from 0.5405 to 0.5579 (3.2 percent). Seen before the main run; it changed no choice.
+- The Theorem 3.2 band of section 7 assumes zero-mean noise (a1c from the analytic Erravg). It does not apply to V3 (truncated normal noise has a mean shifted by the truncation) and V1 (clipping shifts the mean); its result there is not a check of the theorem.

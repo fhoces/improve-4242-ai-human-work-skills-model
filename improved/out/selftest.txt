@@ -1,0 +1,7 @@
+passed  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma: 0.700000, 0.030000
+passed  T2 every X in [0, 1]: 0 values outside
+passed  T3 mean of Err = analytic Erravg (4 SE): 0.249828 vs 0.249830
+passed  T4 variance of Err = analytic (5 pct): 6.883e-06 vs 6.765e-06
+passed  T5 P by critical a1 = direct count (4 SE): 0.1690/0.1671, 0.5014/0.5048, 0.8364/0.8367
+passed  T6 P in [0, 1] and rising in a1 (direct count too): P(0)=0.000, P(1)=1.000
+passed  T7 Theorem 3.2 band holds (theta 0.2): [0.5405, 0.5579] inside [0.4704, 0.6283]

@@ -1,0 +1,15 @@
+choice	option taken	place in the paper	why
+noise form	scaled uniform: min{E, 1-E} * Unif[-sigma, sigma]	Section 2, "Uniform noise"; Section 3.1, linear example	the model's definition, which keeps X in [0,1]; variant V1 is the unscaled form of the Section 3.2 text
+clipping	none needed (scaled noise stays in [0,1]); V1 clips to [0,1]	not stated	V1 only
+noise level	sigma1 = sigma2 = 0.1	Section 3.2 example, text after Figure 1	one sigma named
+action-level ability	a2 = 0.4	Figure 1 caption	printed
+threshold	tau = 0.25, success when Err <= tau	Figure 1 caption; equation (1)	printed
+number of skills	n = 20	Figure 1 caption	printed
+job structure	balanced: Err = average of the 40 subskill errors	Section 3.2 example ("balanced case")	k is not printed; V2 uses m = 20 random tasks of k = 5 skills
+aggregation	h, g, f averages	Section 3.2 example	printed
+subskill difficulties	one draw of 40 values Unif[0,1] per instance, seeds 1 to 200	Figure 1 caption (s ~ Unif[0,1]); draw not printed	our seeds
+noise draws	N = 50,000 per instance (variants 20,000), seed 100000 + instance seed	not stated	our choice
+a1 at P = q	q-quantile of the per-draw critical a1 (bisection to 1e-8)	equation (1)	exact for the draws, no grid
+summary over instances	median decides; percentiles 5, 25, 75, 95 and share passing reported	not stated	frozen before the run
+theorem check	theta = 0.2, L = max weight / 2 (1/(2n) balanced), MinDer = (1/2n) sum s_j1	Theorem 3.2 and the text after it	0.2 and 0.8 are the probabilities of the printed example
+variant V3	truncated normal TrunN(E, sigma^2; 0, 1)	Section 2, second noise model	diagnostic

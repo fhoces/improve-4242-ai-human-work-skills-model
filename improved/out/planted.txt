@@ -1,0 +1,7 @@
+caught  P1 wrong sign in the profile: FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T2 every X in [0, 1]; FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+caught  P2 ability scale off (a for 1 - a): FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T5 P by critical a1 = direct count (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+caught  P3 noise not scaled, X not clipped: FAILED  T1 hand values E(0.5;0.4)=0.7, half-width 0.3 sigma; FAILED  T2 every X in [0, 1]; FAILED  T4 variance of Err = analytic (5 pct)
+caught  P4 success test reversed: FAILED  T5 P by critical a1 = direct count (4 SE); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+caught  P5 h = max: FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T4 variance of Err = analytic (5 pct); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2)
+caught  P6 no noise at the action level: FAILED  T4 variance of Err = analytic (5 pct)
+clean model passes

@@ -1,0 +1,5 @@
+caught  A success from the action level only: self-tests: FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T4 variance of Err = analytic (5 pct); FAILED  T6 P in [0, 1] and rising in a1 (direct count too); FAILED  T7 Theorem 3.2 band holds (theta 0.2); pipeline check: not run (self-tests stop the run)
+caught  B success at the skill level (worst skill) not the job level: self-tests: FAILED  T3 mean of Err = analytic Erravg (4 SE); FAILED  T4 variance of Err = analytic (5 pct); FAILED  T7 Theorem 3.2 band holds (theta 0.2); pipeline check: not run (self-tests stop the run)
+caught  C a1 located too coarsely (bisection to 0.01): self-tests: FAILED  T5 P by critical a1 = direct count (4 SE); pipeline check: not run (self-tests stop the run)
+caught  D difficulties drawn once for all seeds: self-tests: all passed; pipeline check: FAILED  C1 one distinct difficulty draw per instance; FAILED  C3 instance draw recomputed from its seed (first 3 seeds); FAILED  C4 a1 at P = 0.2 and 0.8 by direct count on a grid (first 3 seeds, 0.001)
+caught  E R divided by the upper value: self-tests: all passed; pipeline check: FAILED  C2 R recomputed from the a1 columns

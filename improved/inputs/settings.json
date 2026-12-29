@@ -1,0 +1,22 @@
+{
+  "_note": "Choices frozen in log/frozen.txt (Tue Dec 29 14:14:59 PST 2026). Places in the paper in out/choices.tsv.",
+  "n_skills": 20,
+  "m_tasks": 20,
+  "a2": 0.4,
+  "tau": 0.25,
+  "sigma": 0.1,
+  "noise": "scaled",
+  "structure": "balanced",
+  "seeds": [1, 200],
+  "noise_seed_offset": 100000,
+  "n_draws": 50000,
+  "quantiles": [0.2, 0.8],
+  "theta": 0.2,
+  "variants": {
+    "V1": {"noise": "unscaled", "structure": "balanced"},
+    "V2": {"noise": "scaled", "structure": "random_tasks", "k": 5},
+    "V3": {"noise": "truncnorm", "structure": "balanced"}
+  },
+  "variant_seeds": [1, 100],
+  "variant_draws": 20000
+}
