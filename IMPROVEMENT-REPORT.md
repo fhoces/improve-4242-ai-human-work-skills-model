@@ -5,14 +5,14 @@
 | Study | A Mathematical Framework for AI-Human Integration in Work |
 | Authors | L. Elisa Celis, Lingxiao Huang and Nisheeth K. Vishnoi, 2025 |
 | Version used | ICML 2025 (PMLR volume 267), checked against arXiv 2505.23432 version 2 (https://arxiv.org/abs/2505.23432v2) |
-| Census score before | 3 of 7: method described; the model is stated in full with its proofs, the example behind the main theorem uses a random draw that is not printed; no code or data published |
-| Census score after | 5 of 7: the model runs from the study's own printed assumptions and the main number misses; mark "our code, from the paper; seeds of ours for the unprinted draw" |
+| Census score before | 2 of 6: method described; the model is stated in full with its proofs, the example behind the main theorem uses a random draw that is not printed; no code or data published |
+| Census score after | 4 of 6: the model runs from the study's own printed assumptions and the main number misses; mark "our code, from the paper; seeds of ours for the unprinted draw" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5 (build, and a second check by a new agent), under the census project's improvement protocol |
 | Cost | 4.49 dollars at API list prices: 2.19 for the searches, the code and its checks and 2.30 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code for the example that illustrates their main theorem (Theorem 3.2, Figure 1). This repository codes the model from the paper and runs the Figure 1 example with the printed settings, on 200 random job instances of our own. The text says a 4.3 percent rise in decision-level ability lifts job success from 0.2 to 0.8; our median is 2.9 percent, a miss under the census rule, so the study moves from 3 to 5.
+The authors published no code for the example that illustrates their main theorem (Theorem 3.2, Figure 1). This repository codes the model from the paper and runs the Figure 1 example with the printed settings, on 200 random job instances of our own. The text says a 4.3 percent rise in decision-level ability lifts job success from 0.2 to 0.8; our median is 2.9 percent, a miss under the census rule, so the study moves from 2 to 4.
 
 ## 2. What the authors published
 The paper (arXiv and ICML versions) and conference slides. No code, no simulated values. Searched on 29 December 2026: three GitHub repository searches (no result), DataCite (no package), the arXiv record (still version 2, no code link), Hugging Face papers (not listed), Papers with Code (service retired), the site of Lingxiao Huang (the paper, no code). The first look of 25 and 26 December found the same. The OpenReview page of the paper and the publications page of Nisheeth Vishnoi, opened in a browser at that time, gave no code or values.
